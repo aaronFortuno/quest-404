@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://mainscene"]
+
+[ext_resource type="Script" path="res://scripts/GameManager.cs" id="1"]
+[ext_resource type="PackedScene" uid="uid://gamescreen" path="res://scenes/GameScreen.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://endscreen" path="res://scenes/EndScreen.tscn" id="3"]
+[ext_resource type="Shader" path="res://shaders/scanlines.gdshader" id="4"]
+[ext_resource type="Script" path="res://scripts/AudioManager.cs" id="5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scanlines"]
+shader = ExtResource("4")
+shader_parameter/line_spacing = 3.0
+shader_parameter/line_opacity = 0.12
+shader_parameter/flicker_strength = 0.015
+shader_parameter/vignette_strength = 0.3
+
+[node name="GameManager" type="Node"]
+script = ExtResource("1")
+
+[node name="GameScreen" parent="." instance=ExtResource("2")]
+
+[node name="EndScreen" parent="." instance=ExtResource("3")]
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="ScanlineOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_scanlines")
+color = Color(1, 1, 1, 1)
+
+[node name="FlashRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
